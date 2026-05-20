@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTU OS Sem 4 — Complete Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#21262d;
+  --border:#30363d;--border2:#444c56;
+  --text:#e6edf3;--text2:#8b949e;--text3:#6e7681;
+  --blue:#58a6ff;--blue-bg:#1f3a5f;
+  --green:#3fb950;--green-bg:#1a3a1f;
+  --orange:#f0883e;--orange-bg:#3d2007;
+  --purple:#bc8cff;--purple-bg:#2e1f5e;
+  --red:#f85149;--red-bg:#3d0f0a;
+  --teal:#39c5cf;--teal-bg:#0d2d30;
+  --yellow:#e3b341;--yellow-bg:#332900;
+  --pink:#ff79c6;--pink-bg:#3a1040;
+  --radius:10px;--radius2:16px;
+  --font:'Sora',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.7}
+a{color:var(--blue);text-decoration:none}
+
+/* HEADER */
+.site-header{background:linear-gradient(135deg,#0d1117 0%,#161b22 100%);border-bottom:1px solid var(--border);padding:24px 32px;position:sticky;top:0;z-index:100}
+.site-header h1{font-size:22px;font-weight:700;background:linear-gradient(90deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.site-header p{color:var(--text2);font-size:13px;margin-top:4px}
+
+/* TABS */
+.tab-bar{display:flex;overflow-x:auto;gap:4px;padding:16px 32px;background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:76px;z-index:99;scrollbar-width:none}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab-btn{flex-shrink:0;padding:8px 16px;border-radius:var(--radius);border:1px solid transparent;background:transparent;color:var(--text2);cursor:pointer;font-family:var(--font);font-size:13px;font-weight:500;transition:all .2s;white-space:nowrap}
+.tab-btn:hover{background:var(--bg3);color:var(--text);border-color:var(--border)}
+.tab-btn.active{background:var(--blue-bg);color:var(--blue);border-color:var(--blue)}
+
+/* CONTENT */
+.content{max-width:1100px;margin:0 auto;padding:32px}
+.chapter{display:none}
+.chapter.active{display:block}
+
+/* SECTION CARDS */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:24px;margin-bottom:24px}
+.card-blue{border-left:3px solid var(--blue)}
+.card-green{border-left:3px solid var(--green)}
+.card-purple{border-left:3px solid var(--purple)}
+.card-orange{border-left:3px solid var(--orange)}
+.card-teal{border-left:3px solid var(--teal)}
+.card-red{border-left:3px solid var(--red)}
+.card-yellow{border-left:3px solid var(--yellow)}
+.card-pink{border-left:3px solid var(--pink)}
+
+h2{font-size:20px;font-weight:700;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+h2 .badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--blue-bg);color:var(--blue)}
+h3{font-size:16px;font-weight:600;color:var(--blue);margin:18px 0 10px}
+h4{font-size:14px;font-weight:600;color:var(--purple);margin:14px 0 8px}
+p{margin-bottom:12px;color:var(--text)}
+ul,ol{padding-left:20px;margin-bottom:12px}
+li{margin-bottom:6px;color:var(--text)}
+strong{color:var(--text);font-weight:600}
+
+/* MEMORY TIP */
+.mem-tip{background:var(--yellow-bg);border:1px solid var(--yellow);border-radius:var(--radius);padding:14px 18px;margin:16px 0}
+.mem-tip-header{font-size:12px;font-weight:700;color:var(--yellow);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.mem-tip p{color:var(--text2);font-size:14px;margin:0}
+.mem-tip .mnemonic{font-family:var(--mono);color:var(--yellow);font-size:15px;font-weight:600;margin-top:6px}
+
+/* DIAGRAM WRAPPER */
+.diagram-wrap{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:20px;margin:16px 0;overflow-x:auto}
+.diagram-wrap svg{display:block;max-width:100%}
+.diagram-caption{text-align:center;font-size:12px;color:var(--text3);margin-top:10px}
+
+/* COMPARISON TABLE */
+.table-wrap{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead{background:var(--bg3)}
+th{padding:10px 14px;text-align:left;color:var(--text2);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--border)}
+td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even){background:rgba(255,255,255,.02)}
+td.good{color:var(--green)}td.bad{color:var(--red)}td.med{color:var(--yellow)}
+.tag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600;margin:1px}
+.tag-blue{background:var(--blue-bg);color:var(--blue)}
+.tag-green{background:var(--green-bg);color:var(--green)}
+.tag-red{background:var(--red-bg);color:var(--red)}
+.tag-purple{background:var(--purple-bg);color:var(--purple)}
+.tag-orange{background:var(--orange-bg);color:var(--orange)}
+
+/* CODE BLOCK */
+pre{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:16px;font-family:var(--mono);font-size:13px;overflow-x:auto;margin:12px 0}
+code{font-family:var(--mono);font-size:13px;background:var(--bg3);padding:2px 6px;border-radius:4px;color:var(--orange)}
+
+/* GTU MARKS BADGE */
+.marks{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;background:var(--purple-bg);color:var(--purple);margin-bottom:12px}
+
+/* DEFINITION BOX */
+.def-box{background:var(--blue-bg);border:1px solid var(--blue);border-radius:var(--radius);padding:14px 18px;margin:12px 0}
+.def-box p{color:var(--text);margin:0;font-size:14px}
+
+/* GRID */
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.mini-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.mini-card h4{margin-top:0}
+
+/* INFO BOX */
+.info-box{background:var(--teal-bg);border:1px solid var(--teal);border-radius:var(--radius);padding:12px 16px;margin:12px 0}
+.info-box p{color:var(--text2);font-size:14px;margin:0}
+.warn-box{background:var(--red-bg);border:1px solid var(--red);border-radius:var(--radius);padding:12px 16px;margin:12px 0}
+.warn-box p{color:var(--text2);font-size:14px;margin:0}
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <h1>🖥️ GTU OS Sem 4 — Complete Study Guide</h1>
+  <p>All 8 chapters · Diagrams · Comparison Tables · Mnemonics · GTU Marking Scheme</p>
+</div>
+
+<div class="tab-bar" id="tabBar">
+  <button class="tab-btn active" onclick="showChapter(0)">Ch 1: Introduction</button>
+  <button class="tab-btn" onclick="showChapter(1)">Ch 2: Process & Threads</button>
+  <button class="tab-btn" onclick="showChapter(2)">Ch 3: Concurrency</button>
+  <button class="tab-btn" onclick="showChapter(3)">Ch 4: IPC</button>
+  <button class="tab-btn" onclick="showChapter(4)">Ch 5: Deadlock</button>
+  <button class="tab-btn" onclick="showChapter(5)">Ch 6: Memory</button>
+  <button class="tab-btn" onclick="showChapter(6)">Ch 7: I/O & Disk</button>
+  <button class="tab-btn" onclick="showChapter(7)">Ch 8: Virtualization</button>
+</div>
+
+<div class="content">
+
+<!-- ===================== CHAPTER 1 ===================== -->
+<div class="chapter active" id="ch0">
+
+  <div class="card card-blue">
+    <h2>Computer System Overview <span class="badge">GTU Unit 1</span></h2>
+    <div class="marks">2–7 marks expected</div>
+
+    <div class="def-box">
+      <p><strong>Operating System:</strong> An OS is system software that acts as an interface between hardware and user applications. It manages resources (CPU, memory, I/O) and provides services via system calls.</p>
+    </div>
+
+    <!-- OS Layers Diagram -->
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 340" role="img">
+        <title>Computer System Layer Architecture</title>
+        <desc>Layered view from hardware at bottom to users at top</desc>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Hardware Layer -->
+        <rect x="40" y="270" width="600" height="48" rx="10" fill="#1a3a1f" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="340" y="299" text-anchor="middle" font-family="Sora,sans-serif" font-size="15" font-weight="600" fill="#3fb950">Hardware (CPU, RAM, I/O Devices, Storage)</text>
+        <!-- OS Kernel -->
+        <rect x="80" y="205" width="520" height="48" rx="10" fill="#1f3a5f" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="340" y="234" text-anchor="middle" font-family="Sora,sans-serif" font-size="15" font-weight="600" fill="#58a6ff">Operating System Kernel (Resource Manager)</text>
+        <!-- System Calls -->
+        <rect x="120" y="140" width="440" height="48" rx="10" fill="#2e1f5e" stroke="#bc8cff" stroke-width="1.5"/>
+        <text x="340" y="169" text-anchor="middle" font-family="Sora,sans-serif" font-size="15" font-weight="600" fill="#bc8cff">System Calls Interface (API to OS)</text>
+        <!-- Application Layer -->
+        <rect x="160" y="75" width="360" height="48" rx="10" fill="#332900" stroke="#e3b341" stroke-width="1.5"/>
+        <text x="340" y="104" text-anchor="middle" font-family="Sora,sans-serif" font-size="15" font-weight="600" fill="#e3b341">Application Programs (User Applications)</text>
+        <!-- Users -->
+        <rect x="220" y="16" width="240" height="42" rx="10" fill="#3a1040" stroke="#ff79c6" stroke-width="1.5"/>
+        <text x="340" y="42" text-anchor="middle" font-family="Sora,sans-serif" font-size="15" font-weight="600" fill="#ff79c6">Users / System Administrators</text>
+        <!-- Arrows -->
+        <line x1="340" y1="58" x2="340" y2="73" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="340" y1="123" x2="340" y2="138" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="340" y1="188" x2="340" y2="203" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="340" y1="253" x2="340" y2="268" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+        <!-- Left Labels -->
+        <text x="30" y="295" text-anchor="end" font-family="Sora,sans-serif" font-size="11" fill="#6e7681">Layer 1</text>
+        <text x="30" y="230" text-anchor="end" font-family="Sora,sans-serif" font-size="11" fill="#6e7681">Layer 2</text>
+        <text x="30" y="165" text-anchor="end" font-family="Sora,sans-serif" font-size="11" fill="#6e7681">Layer 3</text>
+        <text x="30" y="100" text-anchor="end" font-family="Sora,sans-serif" font-size="11" fill="#6e7681">Layer 4</text>
+        <text x="30" y="38" text-anchor="end" font-family="Sora,sans-serif" font-size="11" fill="#6e7681">Layer 5</text>
+      </svg>
+      <div class="diagram-caption">Fig 1.1 — Layered Computer System Architecture</div>
+    </div>
+
+    <h3>Goals of OS</h3>
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4>Primary Goal</h4>
+        <p>Make the computer system <strong>convenient</strong> to use — user-friendly interface, easy access.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Secondary Goal</h4>
+        <p>Use computer hardware in an <strong>efficient</strong> manner — maximize throughput, minimize waste.</p>
+      </div>
+    </div>
+
+    <h3>Functions of OS</h3>
+    <ul>
+      <li><strong>Process Management</strong> — Creating, scheduling, terminating processes</li>
+      <li><strong>Memory Management</strong> — Allocation & deallocation of memory</li>
+      <li><strong>File System Management</strong> — Managing files, directories, permissions</li>
+      <li><strong>I/O Management</strong> — Handling input/output operations</li>
+      <li><strong>Security & Protection</strong> — Access control, authentication</li>
+      <li><strong>Inter-process Communication</strong> — Pipes, signals, message passing</li>
+    </ul>
+
+    <div class="mem-tip">
+      <div class="mem-tip-header">🧠 Mnemonic — OS Functions</div>
+      <div class="mnemonic">"Pretty Monkeys Find Ice-cream, So Party"</div>
+      <p>Process · Memory · File · I/O · Security · Protection</p>
+    </div>
+  </div>
+
+  <!-- Types of OS -->
+  <div class="card card-purple">
+    <h2>Types of Operating Systems</h2>
+
+    <!-- OS Types Diagram -->
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 310" role="img">
+        <title>Types of Operating Systems</title>
+        <desc>OS types branching from center node</desc>
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Center -->
+        <rect x="250" y="130" width="180" height="46" rx="10" fill="#1f3a5f" stroke="#58a6ff" stroke-width="2"/>
+        <text x="340" y="158" text-anchor="middle" font-family="Sora,sans-serif" font-size="14" font-weight="700" fill="#58a6ff">Operating System</text>
+        <!-- Batch -->
+        <rect x="20" y="20" width="130" height="44" rx="8" fill="#1a3a1f" stroke="#3fb950" stroke-width="1"/>
+        <text x="85" y="39" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="600" fill="#3fb950">Batch OS</text>
+        <text x="85" y="56" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">Jobs in batches</text>
+        <line x1="150" y1="42" x2="250" y2="145" stroke="#3fb950" stroke-width="1" marker-end="url(#arr2)"/>
+        <!-- Multiprogramming -->
+        <rect x="20" y="100" width="130" height="44" rx="8" fill="#332900" stroke="#e3b341" stroke-width="1"/>
+        <text x="85" y="119" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" font-weight="600" fill="#e3b341">Multiprogramming</text>
+        <text x="85" y="136" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">Multiple in memory</text>
+        <line x1="150" y1="122" x2="250" y2="153" stroke="#e3b341" stroke-width="1" marker-end="url(#arr2)"/>
+        <!-- Multitasking -->
+        <rect x="20" y="180" width="130" height="44" rx="8" fill="#3a1040" stroke="#ff79c6" stroke-width="1"/>
+        <text x="85" y="199" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="600" fill="#ff79c6">Multitasking</text>
+        <text x="85" y="216" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">CPU switches fast</text>
+        <line x1="150" y1="202" x2="250" y2="168" stroke="#ff79c6" stroke-width="1" marker-end="url(#arr2)"/>
+        <!-- Time-Sharing -->
+        <rect x="20" y="254" width="130" height="44" rx="8" fill="#2e1f5e" stroke="#bc8cff" stroke-width="1"/>
+        <text x="85" y="273" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="600" fill="#bc8cff">Time-Sharing</text>
+        <text x="85" y="290" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">Each user gets time slice</text>
+        <line x1="150" y1="276" x2="250" y2="175" stroke="#bc8cff" stroke-width="1" marker-end="url(#arr2)"/>
+        <!-- Parallel -->
+        <rect x="530" y="20" width="130" height="44" rx="8" fill="#0d2d30" stroke="#39c5cf" stroke-width="1"/>
+        <text x="595" y="39" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="600" fill="#39c5cf">Parallel OS</text>
+        <text x="595" y="56" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">Multiple CPUs</text>
+        <line x1="530" y1="42" x2="430" y2="145" stroke="#39c5cf" stroke-width="1" marker-end="url(#arr2)"/>
+        <!-- Distributed -->
+        <rect x="530" y="100" width="130" height="44" rx="8" fill="#3d2007" stroke="#f0883e" stroke-width="1"/>
+        <text x="595" y="119" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" font-weight="600" fill="#f0883e">Distributed OS</text>
+        <text x="595" y="136" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">Networked computers</text>
+        <line x1="530" y1="122" x2="430" y2="153" stroke="#f0883e" stroke-width="1" marker-end="url(#arr2)"/>
+        <!-- Real-Time -->
+        <rect x="530" y="180" width="130" height="44" rx="8" fill="#3d0f0a" stroke="#f85149" stroke-width="1"/>
+        <text x="595" y="199" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="600" fill="#f85149">Real-Time OS</text>
+        <text x="595" y="216" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">Strict timing</text>
+        <line x1="530" y1="202" x2="430" y2="168" stroke="#f85149" stroke-width="1" marker-end="url(#arr2)"/>
+      </svg>
+      <div class="diagram-caption">Fig 1.2 — Types of Operating Systems</div>
+    </div>
+
+    <h3>Comparison of OS Types</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>OS Type</th><th>Key Feature</th><th>CPU Idle?</th><th>User Interaction</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag tag-green">Batch</span></td><td>Jobs collected in batch and executed</td><td class="bad">Yes</td><td class="bad">No</td><td>Punched card systems</td></tr>
+          <tr><td><span class="tag tag-blue">Multiprogramming</span></td><td>Multiple programs in memory simultaneously</td><td class="good">No</td><td class="bad">No</td><td>IBM OS/360</td></tr>
+          <tr><td><span class="tag tag-purple">Multitasking</span></td><td>Multiple tasks, fast context switching</td><td class="good">No</td><td class="good">Yes</td><td>Windows, Linux</td></tr>
+          <tr><td><span class="tag tag-orange">Time-Sharing</span></td><td>Each user gets CPU time quantum</td><td class="good">No</td><td class="good">Yes</td><td>UNIX, MULTICS</td></tr>
+          <tr><td><span class="tag tag-blue">Parallel</span></td><td>Multiple CPUs share memory and OS</td><td class="good">No</td><td class="good">Yes</td><td>Symmetric MP</td></tr>
+          <tr><td><span class="tag tag-red">Distributed</span></td><td>Networked independent computers</td><td class="good">No</td><td class="good">Yes</td><td>Apache Hadoop</td></tr>
+          <tr><td><span class="tag tag-red">Real-Time</span></td><td>Guaranteed response within deadline</td><td class="good">No</td><td class="med">Limited</td><td>VxWorks, FreeRTOS</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mem-tip">
+      <div class="mem-tip-header">🧠 Mnemonic — OS Types</div>
+      <div class="mnemonic">"Big Men Make Time, People Develop Real Systems"</div>
+      <p>Batch · Multiprogramming · Multitasking · Time-sharing · Parallel · Distributed · Real-time</p>
+    </div>
+  </div>
+
+  <!-- System Calls -->
+  <div class="card card-teal">
+    <h2>System Calls</h2>
+    <div class="marks">4–7 marks</div>
+    <div class="def-box">
+      <p><strong>System Call:</strong> A programmatic way for a user program to request a service from the OS kernel. It provides the interface between user programs and OS services.</p>
+    </div>
+
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 260" role="img">
+        <title>System Call Mechanism</title>
+        <desc>User mode to kernel mode transition via system call</desc>
+        <defs>
+          <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- User Mode Box -->
+        <rect x="40" y="30" width="260" height="200" rx="12" fill="#1a3a1f" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <text x="170" y="55" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#3fb950">User Mode</text>
+        <rect x="70" y="70" width="200" height="50" rx="8" fill="#0d1117" stroke="#3fb950" stroke-width="1"/>
+        <text x="170" y="96" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">User Application</text>
+        <text x="170" y="112" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">printf(), read(), write()</text>
+        <rect x="70" y="160" width="200" height="50" rx="8" fill="#0d1117" stroke="#3fb950" stroke-width="1"/>
+        <text x="170" y="186" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">C Library (glibc)</text>
+        <text x="170" y="202" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Wrapper functions</text>
+        <!-- Arrow down to syscall -->
+        <line x1="170" y1="120" x2="170" y2="158" stroke="#3fb950" stroke-width="1.5" marker-end="url(#arr3)"/>
+        <!-- Trap instruction -->
+        <text x="340" y="152" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#e3b341">TRAP / INT 0x80</text>
+        <line x1="270" y1="185" x2="380" y2="185" stroke="#e3b341" stroke-width="2" marker-end="url(#arr3)"/>
+        <!-- Kernel Mode Box -->
+        <rect x="380" y="30" width="260" height="200" rx="12" fill="#1f3a5f" stroke="#58a6ff" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <text x="510" y="55" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#58a6ff">Kernel Mode</text>
+        <rect x="410" y="70" width="200" height="50" rx="8" fill="#0d1117" stroke="#58a6ff" stroke-width="1"/>
+        <text x="510" y="96" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">System Call Dispatcher</text>
+        <text x="510" y="112" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Looks up syscall table</text>
+        <rect x="410" y="155" width="200" height="55" rx="8" fill="#0d1117" stroke="#58a6ff" stroke-width="1"/>
+        <text x="510" y="179" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">OS Service Handler</text>
+        <text x="510" y="196" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Executes privileged code</text>
+        <text x="510" y="210" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Returns result</text>
+        <line x1="510" y1="120" x2="510" y2="153" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#arr3)"/>
+        <!-- Return arrow -->
+        <path d="M380 200 Q340 228 270 200" stroke="#bc8cff" stroke-width="1.5" fill="none" marker-end="url(#arr3)"/>
+        <text x="325" y="245" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#bc8cff">Return to user mode</text>
+      </svg>
+      <div class="diagram-caption">Fig 1.3 — System Call Mechanism (User Mode → Kernel Mode)</div>
+    </div>
+
+    <h3>Categories of System Calls</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Category</th><th>Description</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag tag-blue">Process Control</span></td><td>Create, execute, terminate processes</td><td><code>fork(), exec(), exit(), wait()</code></td></tr>
+          <tr><td><span class="tag tag-green">File Management</span></td><td>Open, read, write, close files</td><td><code>open(), read(), write(), close()</code></td></tr>
+          <tr><td><span class="tag tag-purple">Device Management</span></td><td>Request/release devices, I/O</td><td><code>ioctl(), read(), write()</code></td></tr>
+          <tr><td><span class="tag tag-orange">Information</span></td><td>Get/set system & time data</td><td><code>getpid(), alarm(), sleep()</code></td></tr>
+          <tr><td><span class="tag tag-red">Communication</span></td><td>Send/receive messages, pipes</td><td><code>pipe(), socket(), send(), recv()</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+<!-- ===================== END CHAPTER 1 ===================== -->
+
+<!-- ===================== CHAPTER 2 ===================== -->
+<div class="chapter" id="ch1">
+
+  <div class="card card-blue">
+    <h2>Process Concept <span class="badge">GTU Unit 2</span></h2>
+    <div class="marks">2–7 marks</div>
+    <div class="def-box">
+      <p><strong>Process:</strong> A process is a program in execution. It is an active entity that includes program code, current activity (PC, registers), stack, heap, and data section.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4>Program vs Process</h4>
+        <ul>
+          <li><strong>Program:</strong> Passive entity — executable file on disk</li>
+          <li><strong>Process:</strong> Active entity — program under execution in memory</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h4>Process Components (PCB)</h4>
+        <ul>
+          <li>Process ID (PID)</li>
+          <li>Program Counter (PC)</li>
+          <li>CPU Registers</li>
+          <li>Memory limits, Open files</li>
+          <li>Process state, Priority</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Process States & State Diagram</h3>
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 300" role="img">
+        <title>Process State Diagram</title>
+        <desc>Five state process model: New, Ready, Running, Waiting, Terminated</desc>
+        <defs>
+          <marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- NEW -->
+        <rect x="20" y="120" width="110" height="48" rx="24" fill="#1a3a1f" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="75" y="149" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#3fb950">New</text>
+        <!-- READY -->
+        <rect x="195" y="55" width="120" height="48" rx="24" fill="#1f3a5f" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="255" y="84" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#58a6ff">Ready</text>
+        <!-- RUNNING -->
+        <rect x="385" y="120" width="120" height="48" rx="24" fill="#2e1f5e" stroke="#bc8cff" stroke-width="1.5"/>
+        <text x="445" y="149" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#bc8cff">Running</text>
+        <!-- WAITING -->
+        <rect x="195" y="200" width="120" height="48" rx="24" fill="#332900" stroke="#e3b341" stroke-width="1.5"/>
+        <text x="255" y="229" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#e3b341">Waiting</text>
+        <!-- TERMINATED -->
+        <rect x="555" y="120" width="108" height="48" rx="24" fill="#3d0f0a" stroke="#f85149" stroke-width="1.5"/>
+        <text x="609" y="149" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#f85149">Exit</text>
+        <!-- New → Ready (Admitted) -->
+        <path d="M130 144 Q162 144 162 79 L193 79" fill="none" stroke="#3fb950" stroke-width="1.5" marker-end="url(#pa)"/>
+        <text x="155" y="108" font-family="Sora,sans-serif" font-size="10" fill="#3fb950">Admitted</text>
+        <!-- Ready → Running (Dispatch) -->
+        <path d="M315 79 L383 144" fill="none" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#pa)"/>
+        <text x="348" y="100" font-family="Sora,sans-serif" font-size="10" fill="#58a6ff">Dispatch</text>
+        <!-- Running → Ready (Preemption) -->
+        <path d="M445 120 Q380 75 317 79" fill="none" stroke="#bc8cff" stroke-width="1.5" marker-end="url(#pa)"/>
+        <text x="380" y="62" font-family="Sora,sans-serif" font-size="10" fill="#bc8cff">Preempt</text>
+        <!-- Running → Waiting (I/O Wait) -->
+        <path d="M445 168 Q380 224 317 224" fill="none" stroke="#e3b341" stroke-width="1.5" marker-end="url(#pa)"/>
+        <text x="370" y="213" font-family="Sora,sans-serif" font-size="10" fill="#e3b341">I/O Wait</text>
+        <!-- Waiting → Ready (I/O Done) -->
+        <path d="M255 200 Q195 150 255 103" fill="none" stroke="#e3b341" stroke-width="1.5" marker-end="url(#pa)"/>
+        <text x="165" y="155" font-family="Sora,sans-serif" font-size="10" fill="#e3b341">I/O Done</text>
+        <!-- Running → Terminated -->
+        <path d="M505 144 L553 144" fill="none" stroke="#f85149" stroke-width="1.5" marker-end="url(#pa)"/>
+        <text x="520" y="138" font-family="Sora,sans-serif" font-size="10" fill="#f85149">Exit</text>
+        <!-- Labels -->
+        <text x="340" y="280" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#6e7681">Five-State Process Model</text>
+      </svg>
+      <div class="diagram-caption">Fig 2.1 — Five-State Process Model</div>
+    </div>
+
+    <div class="mem-tip">
+      <div class="mem-tip-header">🧠 Mnemonic — Process States</div>
+      <div class="mnemonic">"Never Run Wild, Think Carefully — Exit"</div>
+      <p>New → Ready → Running → Waiting → Exit (Terminated)</p>
+    </div>
+  </div>
+
+  <!-- Scheduling -->
+  <div class="card card-purple">
+    <h2>Scheduling Algorithms</h2>
+    <div class="marks">7 marks — Most important!</div>
+
+    <h3>Key Scheduling Terms</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Burst Time (BT)</strong></td><td>Time required by a process on CPU</td></tr>
+          <tr><td><strong>Arrival Time (AT)</strong></td><td>Time when process enters ready queue</td></tr>
+          <tr><td><strong>Completion Time (CT)</strong></td><td>Time when process finishes execution</td></tr>
+          <tr><td><strong>Turnaround Time (TAT)</strong></td><td>CT − AT (total time from arrival to completion)</td></tr>
+          <tr><td><strong>Waiting Time (WT)</strong></td><td>TAT − BT (time spent waiting in queue)</td></tr>
+          <tr><td><strong>Response Time</strong></td><td>Time from arrival to first CPU response</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Gantt Chart Diagram for FCFS -->
+    <h3>1. FCFS — First Come First Serve</h3>
+    <div class="def-box"><p>Processes are executed in the order they arrive. Non-preemptive. Simple but suffers from <strong>convoy effect</strong>.</p></div>
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 160" role="img">
+        <title>FCFS Gantt Chart Example</title>
+        <desc>Gantt chart showing FCFS scheduling with P1=24, P2=3, P3=3</desc>
+        <!-- Process blocks -->
+        <rect x="40" y="30" width="280" height="60" rx="6" fill="#1f3a5f" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="180" y="65" text-anchor="middle" font-family="Sora,sans-serif" font-size="14" font-weight="700" fill="#58a6ff">P1 (BT=24)</text>
+        <rect x="320" y="30" width="60" height="60" rx="6" fill="#1a3a1f" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="350" y="65" text-anchor="middle" font-family="Sora,sans-serif" font-size="14" font-weight="700" fill="#3fb950">P2</text>
+        <rect x="380" y="30" width="60" height="60" rx="6" fill="#2e1f5e" stroke="#bc8cff" stroke-width="1.5"/>
+        <text x="410" y="65" text-anchor="middle" font-family="Sora,sans-serif" font-size="14" font-weight="700" fill="#bc8cff">P3</text>
+        <!-- Time labels -->
+        <text x="40" y="112" font-family="JetBrains Mono,monospace" font-size="12" fill="#8b949e">0</text>
+        <text x="315" y="112" font-family="JetBrains Mono,monospace" font-size="12" fill="#8b949e">24</text>
+        <text x="375" y="112" font-family="JetBrains Mono,monospace" font-size="12" fill="#8b949e">27</text>
+        <text x="435" y="112" font-family="JetBrains Mono,monospace" font-size="12" fill="#8b949e">30</text>
+        <!-- Tick lines -->
+        <line x1="40" y1="90" x2="40" y2="100" stroke="#6e7681" stroke-width="1"/>
+        <line x1="320" y1="90" x2="320" y2="100" stroke="#6e7681" stroke-width="1"/>
+        <line x1="380" y1="90" x2="380" y2="100" stroke="#6e7681" stroke-width="1"/>
+        <line x1="440" y1="90" x2="440" y2="100" stroke="#6e7681" stroke-width="1"/>
+        <!-- Calculations -->
+        <text x="40" y="140" font-family="Sora,sans-serif" font-size="12" fill="#8b949e">P1: WT=0, TAT=24  |  P2: WT=24, TAT=27  |  P3: WT=27, TAT=30  |  Avg WT = 17</text>
+        <text x="40" y="155" font-family="Sora,sans-serif" font-size="11" fill="#f85149">⚠ Convoy Effect: Short processes wait behind long ones!</text>
+      </svg>
+      <div class="diagram-caption">Fig 2.2 — FCFS Gantt Chart</div>
+    </div>
+
+    <h3>2. SJF — Shortest Job First</h3>
+    <div class="def-box"><p>Process with shortest burst time executes next. Optimal for minimizing average waiting time. Can be preemptive (SRTF) or non-preemptive. Suffers from <strong>starvation</strong>.</p></div>
+
+    <h3>3. Round Robin (RR)</h3>
+    <div class="def-box"><p>Each process gets a fixed <strong>time quantum (q)</strong>. After q, process is preempted and moved to end of ready queue. Fair and widely used in time-sharing systems.</p></div>
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 130" role="img">
+        <title>Round Robin Gantt Chart (q=4)</title>
+        <desc>RR with time quantum 4: P1,P2,P3,P1,P3,P1</desc>
+        <defs>
+          <marker id="pa2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <rect x="40" y="25" width="80" height="50" rx="6" fill="#1f3a5f" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="80" y="55" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#58a6ff">P1</text>
+        <rect x="120" y="25" width="80" height="50" rx="6" fill="#1a3a1f" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="160" y="55" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#3fb950">P2</text>
+        <rect x="200" y="25" width="80" height="50" rx="6" fill="#2e1f5e" stroke="#bc8cff" stroke-width="1.5"/>
+        <text x="240" y="55" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#bc8cff">P3</text>
+        <rect x="280" y="25" width="80" height="50" rx="6" fill="#1f3a5f" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="320" y="55" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#58a6ff">P1</text>
+        <rect x="360" y="25" width="80" height="50" rx="6" fill="#2e1f5e" stroke="#bc8cff" stroke-width="1.5"/>
+        <text x="400" y="55" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#bc8cff">P3</text>
+        <rect x="440" y="25" width="80" height="50" rx="6" fill="#1f3a5f" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="480" y="55" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#58a6ff">P1</text>
+        <!-- Time markers -->
+        <text x="40" y="90" font-family="JetBrains Mono,monospace" font-size="11" fill="#8b949e">0</text>
+        <text x="116" y="90" font-family="JetBrains Mono,monospace" font-size="11" fill="#8b949e">4</text>
+        <text x="196" y="90" font-family="JetBrains Mono,monospace" font-size="11" fill="#8b949e">8</text>
+        <text x="274" y="90" font-family="JetBrains Mono,monospace" font-size="11" fill="#8b949e">12</text>
+        <text x="354" y="90" font-family="JetBrains Mono,monospace" font-size="11" fill="#8b949e">16</text>
+        <text x="434" y="90" font-family="JetBrains Mono,monospace" font-size="11" fill="#8b949e">20</text>
+        <text x="514" y="90" font-family="JetBrains Mono,monospace" font-size="11" fill="#8b949e">24</text>
+        <text x="40" y="115" font-family="Sora,sans-serif" font-size="12" fill="#8b949e">Time Quantum (q) = 4 units | P1(BT=12), P2(BT=4), P3(BT=8)</text>
+      </svg>
+      <div class="diagram-caption">Fig 2.3 — Round Robin Scheduling (q=4)</div>
+    </div>
+
+    <h3>4. Priority Scheduling</h3>
+    <div class="def-box"><p>Each process has a priority. CPU is allocated to the process with highest priority. Can be preemptive or non-preemptive. Low-priority processes may face <strong>starvation</strong> → solved by <strong>aging</strong>.</p></div>
+
+    <h3>Scheduling Algorithms Comparison</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Algorithm</th><th>Type</th><th>Avg WT</th><th>Starvation</th><th>Overhead</th><th>Best For</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag tag-blue">FCFS</span></td><td>Non-preemptive</td><td class="bad">High</td><td class="good">No</td><td class="good">Low</td><td>Batch systems</td></tr>
+          <tr><td><span class="tag tag-green">SJF</span></td><td>Both</td><td class="good">Optimal</td><td class="bad">Yes</td><td class="med">Medium</td><td>Batch with known BT</td></tr>
+          <tr><td><span class="tag tag-purple">Round Robin</span></td><td>Preemptive</td><td class="med">Medium</td><td class="good">No</td><td class="med">Medium</td><td>Time-sharing</td></tr>
+          <tr><td><span class="tag tag-orange">Priority</span></td><td>Both</td><td class="med">Medium</td><td class="bad">Yes</td><td class="med">Medium</td><td>Real-time</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mem-tip">
+      <div class="mem-tip-header">🧠 Mnemonic — Scheduling Algos</div>
+      <div class="mnemonic">"Fast Slow Roads Produce traffic"</div>
+      <p>FCFS · SJF · Round Robin · Priority</p>
+    </div>
+  </div>
+
+  <!-- Threads -->
+  <div class="card card-green">
+    <h2>Threads</h2>
+    <div class="marks">4–7 marks</div>
+    <div class="def-box">
+      <p><strong>Thread:</strong> A thread is the smallest unit of execution within a process. A process can have multiple threads sharing the same memory space (code, data, heap) but each has its own PC, registers, and stack.</p>
+    </div>
+
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 200" role="img">
+        <title>Single vs Multi-threaded Process</title>
+        <desc>Comparison between single threaded and multithreaded process</desc>
+        <!-- Single Threaded -->
+        <rect x="40" y="30" width="240" height="150" rx="12" fill="#1a3a1f" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="160" y="52" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#3fb950">Single-Threaded Process</text>
+        <rect x="65" y="65" width="190" height="35" rx="6" fill="#0d1117" stroke="#3fb950" stroke-width="1"/>
+        <text x="160" y="87" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Code | Data | Heap (shared)</text>
+        <rect x="95" y="115" width="130" height="50" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1"/>
+        <text x="160" y="138" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#e6edf3">Thread 1</text>
+        <text x="160" y="155" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">Stack | PC | Regs</text>
+        <!-- Multi Threaded -->
+        <rect x="340" y="30" width="300" height="150" rx="12" fill="#1f3a5f" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="490" y="52" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#58a6ff">Multi-Threaded Process</text>
+        <rect x="360" y="65" width="260" height="35" rx="6" fill="#0d1117" stroke="#58a6ff" stroke-width="1"/>
+        <text x="490" y="87" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Code | Data | Heap (shared by all threads)</text>
+        <!-- 3 threads -->
+        <rect x="360" y="110" width="72" height="55" rx="6" fill="#21262d" stroke="#58a6ff" stroke-width="1"/>
+        <text x="396" y="133" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#e6edf3">T1</text>
+        <text x="396" y="155" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">Stack</text>
+        <rect x="450" y="110" width="72" height="55" rx="6" fill="#21262d" stroke="#58a6ff" stroke-width="1"/>
+        <text x="486" y="133" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#e6edf3">T2</text>
+        <text x="486" y="155" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">Stack</text>
+        <rect x="540" y="110" width="72" height="55" rx="6" fill="#21262d" stroke="#58a6ff" stroke-width="1"/>
+        <text x="576" y="133" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#e6edf3">T3</text>
+        <text x="576" y="155" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">Stack</text>
+      </svg>
+      <div class="diagram-caption">Fig 2.4 — Single-Threaded vs Multi-Threaded Process</div>
+    </div>
+
+    <h3>User Threads vs Kernel Threads</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>User-Level Threads</th><th>Kernel-Level Threads</th></tr></thead>
+        <tbody>
+          <tr><td>Managed by</td><td>User-space library</td><td>OS Kernel</td></tr>
+          <tr><td>Speed</td><td class="good">Faster (no kernel call)</td><td class="bad">Slower</td></tr>
+          <tr><td>Blocking</td><td class="bad">Blocks entire process</td><td class="good">Only blocks thread</td></tr>
+          <tr><td>Parallelism</td><td class="bad">No (one kernel thread)</td><td class="good">Yes (multi-CPU)</td></tr>
+          <tr><td>Example</td><td>POSIX Pthreads</td><td>Windows threads</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Key System Calls: fork, exec, wait</h3>
+    <pre>pid_t pid = fork();  // Creates child process
+// pid=0 in child, pid=child_id in parent
+
+if(pid == 0) {
+    execl("/bin/ls", "ls", NULL); // Replace child with new program
+} else {
+    wait(NULL); // Parent waits for child to finish
+}
+// ps -ef   → Lists all running processes</pre>
+
+    <div class="mem-tip">
+      <div class="mem-tip-header">🧠 Remember: fork() creates a copy of parent process</div>
+      <p>After fork(): Parent gets child PID, Child gets 0. Use exec() to load new program. Use wait() to prevent zombie processes.</p>
+    </div>
+  </div>
+
+</div>
+<!-- ===================== END CHAPTER 2 ===================== -->
+
+<!-- ===================== CHAPTER 3 ===================== -->
+<div class="chapter" id="ch2">
+
+  <div class="card card-orange">
+    <h2>Concurrency & Synchronization <span class="badge">GTU Unit 3</span></h2>
+    <div class="marks">4–7 marks</div>
+
+    <div class="def-box">
+      <p><strong>Concurrency:</strong> When multiple processes/threads execute simultaneously (overlapping in time), sharing resources. This requires coordination to avoid <strong>race conditions</strong>.</p>
+    </div>
+
+    <h3>Principles of Concurrency</h3>
+    <ul>
+      <li><strong>Interleaving</strong> — Single CPU: processes interleave execution</li>
+      <li><strong>Overlapping</strong> — Multi CPU: processes truly execute in parallel</li>
+      <li><strong>Shared Resources</strong> — Multiple processes access same data</li>
+      <li><strong>Determinism</strong> — Result must not depend on execution order</li>
+      <li><strong>Deadlock & Starvation</strong> — Must be prevented</li>
+    </ul>
+
+    <h3>Mutual Exclusion Requirements</h3>
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4>4 Conditions Required</h4>
+        <ol>
+          <li>Only one process in critical section at a time</li>
+          <li>No assumptions about speed</li>
+          <li>No process outside CS can block others</li>
+          <li>No process waits forever (no starvation)</li>
+        </ol>
+      </div>
+      <div class="mini-card">
+        <h4>Software Approaches</h4>
+        <ul>
+          <li>Dekker's Algorithm</li>
+          <li>Peterson's Algorithm</li>
+          <li>Lamport's Bakery Algorithm</li>
+        </ul>
+        <h4>Hardware Approaches</h4>
+        <ul>
+          <li>Test-and-Set instruction</li>
+          <li>Compare-and-Swap</li>
+          <li>Disable Interrupts</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Semaphores -->
+  <div class="card card-blue">
+    <h2>Semaphores</h2>
+    <div class="marks">7 marks — Very Important!</div>
+    <div class="def-box">
+      <p><strong>Semaphore:</strong> An integer variable accessed only through two atomic operations: <code>wait(S)</code> [P operation] and <code>signal(S)</code> [V operation]. Used for mutual exclusion and process synchronization.</p>
+    </div>
+
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 220" role="img">
+        <title>Semaphore Operations</title>
+        <desc>Binary and counting semaphore with wait and signal operations</desc>
+        <defs>
+          <marker id="sa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Semaphore Variable -->
+        <rect x="270" y="80" width="140" height="60" rx="10" fill="#1f3a5f" stroke="#58a6ff" stroke-width="2"/>
+        <text x="340" y="108" text-anchor="middle" font-family="Sora,sans-serif" font-size="14" font-weight="700" fill="#58a6ff">Semaphore S</text>
+        <text x="340" y="128" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" fill="#bc8cff">Value = 1</text>
+        <!-- Wait Operation -->
+        <rect x="60" y="80" width="170" height="60" rx="10" fill="#332900" stroke="#e3b341" stroke-width="1.5"/>
+        <text x="145" y="105" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="700" fill="#e3b341">wait(S) / P(S)</text>
+        <text x="145" y="123" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">while(S≤0); S--;</text>
+        <!-- Signal Operation -->
+        <rect x="450" y="80" width="170" height="60" rx="10" fill="#1a3a1f" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="535" y="105" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="700" fill="#3fb950">signal(S) / V(S)</text>
+        <text x="535" y="123" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">S++;</text>
+        <!-- Arrows -->
+        <line x1="230" y1="110" x2="268" y2="110" stroke="#e3b341" stroke-width="1.5" marker-end="url(#sa)"/>
+        <line x1="410" y1="110" x2="448" y2="110" stroke="#3fb950" stroke-width="1.5" marker-end="url(#sa)"/>
+        <!-- Process 1 -->
+        <rect x="60" y="170" width="120" height="36" rx="8" fill="#21262d" stroke="#6e7681" stroke-width="1"/>
+        <text x="120" y="193" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" fill="#e6edf3">Process 1</text>
+        <!-- Process 2 -->
+        <rect x="210" y="170" width="120" height="36" rx="8" fill="#21262d" stroke="#6e7681" stroke-width="1"/>
+        <text x="270" y="193" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" fill="#e6edf3">Process 2</text>
+        <!-- Critical Section -->
+        <rect x="400" y="170" width="240" height="36" rx="8" fill="#3d0f0a" stroke="#f85149" stroke-width="1"/>
+        <text x="520" y="193" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="700" fill="#f85149">Critical Section</text>
+        <!-- Flow arrows -->
+        <path d="M120 170 L120 145 L270 145 L270 140" fill="none" stroke="#e3b341" stroke-width="1" marker-end="url(#sa)"/>
+        <text x="210" y="30" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#6e7681">Only one process enters CS at a time when S=1 (binary semaphore)</text>
+      </svg>
+      <div class="diagram-caption">Fig 3.1 — Semaphore Operations (P and V)</div>
+    </div>
+
+    <h3>Types of Semaphores</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Type</th><th>Initial Value</th><th>Use Case</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Binary Semaphore (Mutex)</strong></td><td>0 or 1</td><td>Mutual exclusion (lock/unlock)</td><td>mutex_lock in pthreads</td></tr>
+          <tr><td><strong>Counting Semaphore</strong></td><td>N (resource count)</td><td>Control access to N resources</td><td>N buffer slots in prod-consumer</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Monitors</h3>
+    <div class="def-box">
+      <p><strong>Monitor:</strong> A high-level synchronization construct. Only one process can be active inside a monitor at a time. It encapsulates shared data and the procedures that operate on it. Uses <strong>condition variables</strong> (wait() and signal()).</p>
+    </div>
+
+    <pre>monitor BoundedBuffer {
+    int buffer[N];
+    condition full, empty;
+    
+    procedure insert(item) {
+        if (count == N) wait(full);
+        buffer[in] = item;
+        signal(empty);
+    }
+    procedure remove() {
+        if (count == 0) wait(empty);
+        item = buffer[out];
+        signal(full);
+        return item;
+    }
+}</pre>
+
+    <h3>Pipes, Signals & Message Passing</h3>
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4>Pipes</h4>
+        <p>Unidirectional communication channel between related processes. Created with <code>pipe()</code> system call.</p>
+        <pre style="font-size:11px">int fd[2];
+pipe(fd);  // fd[0]=read, fd[1]=write
+write(fd[1], "Hello", 5);
+read(fd[0], buf, 5);</pre>
+      </div>
+      <div class="mini-card">
+        <h4>Signals</h4>
+        <p>Software interrupts sent to a process to notify events.</p>
+        <ul>
+          <li><code>SIGINT</code> — Ctrl+C (interrupt)</li>
+          <li><code>SIGKILL</code> — Kill process</li>
+          <li><code>SIGSEGV</code> — Segmentation fault</li>
+          <li><code>SIGCHLD</code> — Child terminated</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mem-tip">
+      <div class="mem-tip-header">🧠 Mnemonic — Semaphore</div>
+      <div class="mnemonic">"P = Please enter, V = Vacate"</div>
+      <p>P (Proberen = Test in Dutch) = wait() → decrements S | V (Verhogen = Increment) = signal() → increments S</p>
+    </div>
+  </div>
+
+</div>
+<!-- ===================== END CHAPTER 3 ===================== -->
+
+<!-- ===================== CHAPTER 4 ===================== -->
+<div class="chapter" id="ch3">
+
+  <div class="card card-red">
+    <h2>Inter Process Communication (IPC) <span class="badge">GTU Unit 4</span></h2>
+    <div class="marks">7 marks — Critical chapter!</div>
+
+    <h3>Race Condition</h3>
+    <div class="def-box">
+      <p><strong>Race Condition:</strong> When two or more processes access shared data concurrently and the final result depends on the order of execution. This leads to inconsistent/incorrect results.</p>
+    </div>
+
+    <h3>Critical Section Problem</h3>
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 220" role="img">
+        <title>Critical Section Structure</title>
+        <desc>Process structure with entry section, critical section, exit section, remainder</desc>
+        <defs>
+          <marker id="csa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Boxes -->
+        <rect x="220" y="20" width="240" height="44" rx="8" fill="#1a3a1f" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="340" y="47" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#3fb950">Entry Section (Request Lock)</text>
+        <rect x="180" y="82" width="320" height="44" rx="8" fill="#3d0f0a" stroke="#f85149" stroke-width="2"/>
+        <text x="340" y="109" text-anchor="middle" font-family="Sora,sans-serif" font-size="14" font-weight="700" fill="#f85149">⚠ Critical Section (Shared Resource)</text>
+        <rect x="220" y="144" width="240" height="44" rx="8" fill="#332900" stroke="#e3b341" stroke-width="1.5"/>
+        <text x="340" y="171" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#e3b341">Exit Section (Release Lock)</text>
+        <!-- Arrows -->
+        <line x1="340" y1="64" x2="340" y2="80" stroke="#8b949e" stroke-width="1.5" marker-end="url(#csa)"/>
+        <line x1="340" y1="126" x2="340" y2="142" stroke="#8b949e" stroke-width="1.5" marker-end="url(#csa)"/>
+        <!-- Requirements text -->
+        <text x="40" y="50" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Requirements:</text>
+        <text x="40" y="68" font-family="Sora,sans-serif" font-size="11" fill="#3fb950">1. Mutual Exclusion</text>
+        <text x="40" y="86" font-family="Sora,sans-serif" font-size="11" fill="#58a6ff">2. Progress</text>
+        <text x="40" y="104" font-family="Sora,sans-serif" font-size="11" fill="#e3b341">3. Bounded Waiting</text>
+        <!-- Remainder section -->
+        <text x="340" y="210" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" fill="#6e7681">Remainder Section (Non-critical code)</text>
+      </svg>
+      <div class="diagram-caption">Fig 4.1 — Critical Section Structure</div>
+    </div>
+
+    <h3>Peterson's Solution</h3>
+    <div class="def-box">
+      <p>A software-based solution for mutual exclusion between <strong>two processes</strong>. Uses two variables: <code>flag[2]</code> (interest) and <code>turn</code> (whose turn). Satisfies all three CS requirements.</p>
+    </div>
+    <pre>// Process i's code:
+flag[i] = true;       // I want to enter CS
+turn = j;             // Give turn to other process
+while(flag[j] && turn == j);  // Wait if other wants AND it's their turn
+// --- CRITICAL SECTION ---
+flag[i] = false;      // I am done</pre>
+
+    <h3>Producer-Consumer Problem</h3>
+    <div class="def-box">
+      <p>A classic synchronization problem where a <strong>producer</strong> creates items and puts them in a shared buffer, and a <strong>consumer</strong> takes items from it. Solved using semaphores: <code>mutex</code>, <code>empty</code>, <code>full</code>.</p>
+    </div>
+    <pre>semaphore mutex=1, empty=N, full=0;
+
+Producer:                    Consumer:
+wait(empty);                 wait(full);
+wait(mutex);                 wait(mutex);
+  add item to buffer;          remove item from buffer;
+signal(mutex);               signal(mutex);
+signal(full);                signal(empty);</pre>
+
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 150" role="img">
+        <title>Producer Consumer Buffer</title>
+        <desc>Producer writes to buffer, consumer reads from buffer</desc>
+        <defs>
+          <marker id="pca" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Producer -->
+        <rect x="20" y="50" width="130" height="50" rx="10" fill="#1a3a1f" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="85" y="80" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#3fb950">Producer</text>
+        <!-- Buffer cells -->
+        <rect x="185" y="40" width="50" height="70" rx="4" fill="#21262d" stroke="#58a6ff" stroke-width="1"/>
+        <text x="210" y="79" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#58a6ff">B0</text>
+        <rect x="237" y="40" width="50" height="70" rx="4" fill="#21262d" stroke="#58a6ff" stroke-width="1"/>
+        <text x="262" y="79" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#58a6ff">B1</text>
+        <rect x="289" y="40" width="50" height="70" rx="4" fill="#1f3a5f" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="314" y="79" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#58a6ff">B2✓</text>
+        <rect x="341" y="40" width="50" height="70" rx="4" fill="#21262d" stroke="#58a6ff" stroke-width="1"/>
+        <text x="366" y="79" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#58a6ff">B3</text>
+        <rect x="393" y="40" width="50" height="70" rx="4" fill="#21262d" stroke="#58a6ff" stroke-width="1"/>
+        <text x="418" y="79" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#58a6ff">B4</text>
+        <text x="314" y="130" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Shared Circular Buffer (N=5)</text>
+        <!-- Consumer -->
+        <rect x="480" y="50" width="130" height="50" rx="10" fill="#1f3a5f" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="545" y="80" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#58a6ff">Consumer</text>
+        <!-- Arrows -->
+        <line x1="150" y1="75" x2="183" y2="75" stroke="#3fb950" stroke-width="2" marker-end="url(#pca)"/>
+        <line x1="445" y1="75" x2="478" y2="75" stroke="#58a6ff" stroke-width="2" marker-end="url(#pca)"/>
+      </svg>
+      <div class="diagram-caption">Fig 4.2 — Producer-Consumer Shared Buffer</div>
+    </div>
+  </div>
+
+  <!-- Classical IPC Problems -->
+  <div class="card card-purple">
+    <h2>Classical IPC Problems</h2>
+
+    <h3>1. Readers-Writers Problem</h3>
+    <div class="def-box">
+      <p>Multiple <strong>readers</strong> can read simultaneously, but a <strong>writer</strong> needs exclusive access. Challenge: Balance reader preference vs writer starvation.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Scenario</th><th>Allowed?</th></tr></thead>
+        <tbody>
+          <tr><td>Multiple readers reading simultaneously</td><td class="good">✓ Yes</td></tr>
+          <tr><td>Writer writing while reader reads</td><td class="bad">✗ No</td></tr>
+          <tr><td>Two writers writing simultaneously</td><td class="bad">✗ No</td></tr>
+          <tr><td>Reader reading while no writer</td><td class="good">✓ Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2. Dining Philosophers Problem</h3>
+    <div class="def-box">
+      <p>5 philosophers sit around a table with 5 forks. Each needs 2 forks to eat. Problem: Avoid deadlock (all pick up left fork and wait) and starvation.</p>
+    </div>
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 260" role="img">
+        <title>Dining Philosophers Problem</title>
+        <desc>5 philosophers around a round table with 5 forks between them</desc>
+        <!-- Table -->
+        <circle cx="340" cy="130" r="80" fill="#21262d" stroke="#8b949e" stroke-width="1.5"/>
+        <text x="340" y="134" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" fill="#6e7681">Table</text>
+        <!-- Philosophers (positioned around table) -->
+        <!-- P0 - Top -->
+        <rect x="290" y="18" width="100" height="38" rx="19" fill="#1f3a5f" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="340" y="42" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="600" fill="#58a6ff">P0 (Thinking)</text>
+        <!-- P1 - Top Right -->
+        <rect x="490" y="65" width="100" height="38" rx="19" fill="#1a3a1f" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="540" y="89" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="600" fill="#3fb950">P1 (Eating)</text>
+        <!-- P2 - Bottom Right -->
+        <rect x="460" y="195" width="100" height="38" rx="19" fill="#332900" stroke="#e3b341" stroke-width="1.5"/>
+        <text x="510" y="219" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="600" fill="#e3b341">P2 (Hungry)</text>
+        <!-- P3 - Bottom Left -->
+        <rect x="120" y="195" width="100" height="38" rx="19" fill="#3d0f0a" stroke="#f85149" stroke-width="1.5"/>
+        <text x="170" y="219" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="600" fill="#f85149">P3 (Waiting)</text>
+        <!-- P4 - Top Left -->
+        <rect x="90" y="65" width="100" height="38" rx="19" fill="#2e1f5e" stroke="#bc8cff" stroke-width="1.5"/>
+        <text x="140" y="89" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="600" fill="#bc8cff">P4 (Thinking)</text>
+        <!-- Forks (between each pair) -->
+        <text x="415" y="48" font-family="Sora,sans-serif" font-size="13" fill="#e6edf3">🍴F0</text>
+        <text x="500" y="155" font-family="Sora,sans-serif" font-size="13" fill="#e6edf3">🍴F1</text>
+        <text x="400" y="240" font-family="Sora,sans-serif" font-size="13" fill="#e6edf3">🍴F2</text>
+        <text x="190" y="240" font-family="Sora,sans-serif" font-size="13" fill="#e6edf3">🍴F3</text>
+        <text x="152" y="155" font-family="Sora,sans-serif" font-size="13" fill="#e6edf3">🍴F4</text>
+      </svg>
+      <div class="diagram-caption">Fig 4.3 — Dining Philosophers Problem</div>
+    </div>
+
+    <h3>Solutions to Dining Philosophers:</h3>
+    <ul>
+      <li>Allow at most 4 philosophers to sit at a time</li>
+      <li>Pick up both forks only if both are available (atomic)</li>
+      <li>Asymmetric solution — odd philosophers pick left first, even pick right first</li>
+      <li>Use a monitor to control access</li>
+    </ul>
+
+    <div class="mem-tip">
+      <div class="mem-tip-header">🧠 Mnemonic — Critical Section Requirements</div>
+      <div class="mnemonic">"Mr. President Builds"</div>
+      <p>Mutual exclusion · Progress · Bounded waiting</p>
+    </div>
+  </div>
+
+</div>
+<!-- ===================== END CHAPTER 4 ===================== -->
+
+<!-- ===================== CHAPTER 5 ===================== -->
+<div class="chapter" id="ch4">
+
+  <div class="card card-red">
+    <h2>Deadlock <span class="badge">GTU Unit 5</span></h2>
+    <div class="marks">7 marks — Very Important!</div>
+    <div class="def-box">
+      <p><strong>Deadlock:</strong> A set of processes is deadlocked when every process in the set is waiting for an event that can only be caused by another process in the set. No progress is possible.</p>
+    </div>
+
+    <h3>Four Necessary Conditions (Coffman Conditions)</h3>
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 200" role="img">
+        <title>Four Deadlock Conditions</title>
+        <desc>Four necessary conditions for deadlock</desc>
+        <defs>
+          <marker id="da" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Center deadlock label -->
+        <rect x="280" y="76" width="120" height="48" rx="24" fill="#3d0f0a" stroke="#f85149" stroke-width="2"/>
+        <text x="340" y="104" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#f85149">DEADLOCK</text>
+        <!-- 4 conditions -->
+        <rect x="20" y="20" width="200" height="58" rx="8" fill="#1f3a5f" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="120" y="43" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="700" fill="#58a6ff">1. Mutual Exclusion</text>
+        <text x="120" y="62" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Resource held exclusively</text>
+        <line x1="220" y1="49" x2="278" y2="95" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#da)"/>
+        <rect x="460" y="20" width="200" height="58" rx="8" fill="#1a3a1f" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="560" y="43" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="700" fill="#3fb950">2. Hold and Wait</text>
+        <text x="560" y="62" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Holds resource, waits for more</text>
+        <line x1="460" y1="49" x2="402" y2="95" stroke="#3fb950" stroke-width="1.5" marker-end="url(#da)"/>
+        <rect x="20" y="130" width="200" height="58" rx="8" fill="#2e1f5e" stroke="#bc8cff" stroke-width="1.5"/>
+        <text x="120" y="153" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="700" fill="#bc8cff">3. No Preemption</text>
+        <text x="120" y="172" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Can't forcibly take resources</text>
+        <line x1="220" y1="159" x2="278" y2="110" stroke="#bc8cff" stroke-width="1.5" marker-end="url(#da)"/>
+        <rect x="460" y="130" width="200" height="58" rx="8" fill="#332900" stroke="#e3b341" stroke-width="1.5"/>
+        <text x="560" y="153" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="700" fill="#e3b341">4. Circular Wait</text>
+        <text x="560" y="172" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">P1 waits P2, P2 waits P1...</text>
+        <line x1="460" y1="159" x2="402" y2="110" stroke="#e3b341" stroke-width="1.5" marker-end="url(#da)"/>
+      </svg>
+      <div class="diagram-caption">Fig 5.1 — Four Necessary Conditions for Deadlock</div>
+    </div>
+
+    <div class="mem-tip">
+      <div class="mem-tip-header">🧠 Mnemonic — Deadlock Conditions</div>
+      <div class="mnemonic">"Must Have No Cure"</div>
+      <p>Mutual exclusion · Hold &amp; Wait · No preemption · Circular wait</p>
+    </div>
+
+    <h3>Deadlock Handling Strategies</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Strategy</th><th>Description</th><th>Method</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag tag-blue">Prevention</span></td><td>Ensure at least one condition never holds</td><td>Deny mutual exclusion, force pre-emption, or impose ordering</td><td class="bad">High (resource waste)</td></tr>
+          <tr><td><span class="tag tag-green">Avoidance</span></td><td>OS decides dynamically if allocation is safe</td><td>Banker's Algorithm</td><td class="med">Medium</td></tr>
+          <tr><td><span class="tag tag-orange">Detection</span></td><td>Allow deadlock, then detect and recover</td><td>Resource allocation graph, wait-for graph</td><td class="good">Low upfront</td></tr>
+          <tr><td><span class="tag tag-red">Ignorance</span></td><td>Ostrich algorithm — ignore deadlocks</td><td>Reboot if deadlock occurs</td><td class="good">Lowest</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Banker's Algorithm -->
+  <div class="card card-green">
+    <h2>Banker's Algorithm (Deadlock Avoidance)</h2>
+    <div class="marks">7 marks</div>
+    <div class="def-box">
+      <p>Banker's Algorithm determines if a resource request leaves the system in a <strong>safe state</strong>. A state is safe if there exists a sequence in which all processes can complete.</p>
+    </div>
+
+    <h3>Algorithm Steps</h3>
+    <ol>
+      <li>When process requests resources: check if request ≤ Need and ≤ Available</li>
+      <li>Tentatively allocate resources</li>
+      <li>Run <strong>Safety Algorithm</strong> to check if new state is safe</li>
+      <li>If safe → grant request; If unsafe → deny and rollback</li>
+    </ol>
+
+    <h3>Safety Algorithm</h3>
+    <pre>Work = Available
+Finish[i] = false for all i
+
+While (some Finish[i] == false):
+    Find i where Finish[i]==false AND Need[i] <= Work
+    Work = Work + Allocation[i]
+    Finish[i] = true
+
+If all Finish[i] == true → SAFE STATE</pre>
+
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 180" role="img">
+        <title>Resource Allocation Graph</title>
+        <desc>RAG showing processes P1, P2 and resources R1, R2 with allocations and requests</desc>
+        <defs>
+          <marker id="raga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Processes (circles) -->
+        <circle cx="120" cy="90" r="36" fill="#1f3a5f" stroke="#58a6ff" stroke-width="2"/>
+        <text x="120" y="94" text-anchor="middle" font-family="Sora,sans-serif" font-size="14" font-weight="700" fill="#58a6ff">P1</text>
+        <circle cx="560" cy="90" r="36" fill="#1a3a1f" stroke="#3fb950" stroke-width="2"/>
+        <text x="560" y="94" text-anchor="middle" font-family="Sora,sans-serif" font-size="14" font-weight="700" fill="#3fb950">P2</text>
+        <!-- Resources (squares) -->
+        <rect x="280" y="30" width="120" height="60" rx="8" fill="#332900" stroke="#e3b341" stroke-width="2"/>
+        <text x="340" y="53" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="700" fill="#e3b341">R1</text>
+        <circle cx="325" cy="70" r="7" fill="#e3b341"/>
+        <circle cx="355" cy="70" r="7" fill="#e3b341"/>
+        <rect x="280" y="110" width="120" height="60" rx="8" fill="#2e1f5e" stroke="#bc8cff" stroke-width="2"/>
+        <text x="340" y="133" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="700" fill="#bc8cff">R2</text>
+        <circle cx="340" cy="153" r="7" fill="#bc8cff"/>
+        <!-- Allocation arrows (Resource → Process, solid) -->
+        <line x1="280" y1="58" x2="156" y2="80" stroke="#3fb950" stroke-width="1.5" marker-end="url(#raga)"/>
+        <text x="205" y="60" font-family="Sora,sans-serif" font-size="10" fill="#3fb950">Allocated</text>
+        <line x1="280" y1="150" x2="156" y2="105" stroke="#bc8cff" stroke-width="1.5" marker-end="url(#raga)"/>
+        <!-- Request arrows (Process → Resource, dashed) -->
+        <line x1="524" y1="80" x2="402" y2="58" stroke="#f85149" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#raga)"/>
+        <text x="465" y="55" font-family="Sora,sans-serif" font-size="10" fill="#f85149">Request</text>
+        <line x1="524" y1="105" x2="402" y2="140" stroke="#f85149" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#raga)"/>
+        <!-- Legend -->
+        <line x1="40" y1="160" x2="70" y2="160" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="76" y="164" font-family="Sora,sans-serif" font-size="11" fill="#3fb950">Allocation edge</text>
+        <line x1="200" y1="160" x2="230" y2="160" stroke="#f85149" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <text x="236" y="164" font-family="Sora,sans-serif" font-size="11" fill="#f85149">Request edge</text>
+      </svg>
+      <div class="diagram-caption">Fig 5.2 — Resource Allocation Graph (RAG)</div>
+    </div>
+
+    <h3>Deadlock Prevention — Breaking Conditions</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Condition to Break</th><th>Method</th><th>Drawback</th></tr></thead>
+        <tbody>
+          <tr><td>Mutual Exclusion</td><td>Make resources sharable (e.g. read-only files)</td><td>Not always possible</td></tr>
+          <tr><td>Hold and Wait</td><td>Request all resources at once before starting</td><td>Low resource utilization</td></tr>
+          <tr><td>No Preemption</td><td>OS forcibly takes resources from waiting process</td><td>State loss, complex rollback</td></tr>
+          <tr><td>Circular Wait</td><td>Number resources; request only in increasing order</td><td>Not flexible</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+<!-- ===================== END CHAPTER 5 ===================== -->
+
+<!-- ===================== CHAPTER 6 ===================== -->
+<div class="chapter" id="ch5">
+
+  <div class="card card-blue">
+    <h2>Memory Management <span class="badge">GTU Unit 6</span></h2>
+    <div class="marks">7 marks — Most marks unit!</div>
+
+    <h3>Memory Partitioning</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>Fixed Partitioning</th><th>Variable Partitioning</th></tr></thead>
+        <tbody>
+          <tr><td>Partition Size</td><td>Fixed at boot time</td><td>Varies per process</td></tr>
+          <tr><td>Fragmentation</td><td class="bad">Internal fragmentation</td><td class="bad">External fragmentation</td></tr>
+          <tr><td>Utilization</td><td class="bad">Low</td><td class="good">High</td></tr>
+          <tr><td>Simplicity</td><td class="good">Simple</td><td class="bad">Complex</td></tr>
+          <tr><td>Max processes</td><td>Fixed by #partitions</td><td>Dynamic</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Memory Allocation Strategies</h3>
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 220" role="img">
+        <title>Memory Allocation Strategies</title>
+        <desc>First Fit, Best Fit, Worst Fit comparison on memory holes</desc>
+        <!-- Memory holes: 100K, 500K, 200K, 300K, 600K -->
+        <!-- Process needs 212K -->
+        <text x="340" y="22" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" fill="#8b949e">Process Size = 212K | Holes: 100K, 500K, 200K, 300K, 600K</text>
+        <!-- First Fit -->
+        <text x="110" y="45" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#58a6ff">First Fit</text>
+        <rect x="40" y="55" width="60" height="40" rx="4" fill="#21262d" stroke="#6e7681" stroke-width="1"/>
+        <text x="70" y="79" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">100K</text>
+        <rect x="100" y="55" width="80" height="40" rx="4" fill="#1f3a5f" stroke="#58a6ff" stroke-width="2"/>
+        <text x="140" y="79" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" font-weight="700" fill="#58a6ff">500K ✓</text>
+        <rect x="180" y="55" width="60" height="40" rx="4" fill="#21262d" stroke="#6e7681" stroke-width="1"/>
+        <text x="210" y="79" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">200K</text>
+        <text x="110" y="112" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#58a6ff">Allocates first hole ≥ 212K</text>
+        <text x="110" y="126" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">Fast, simple</text>
+        <!-- Best Fit -->
+        <text x="370" y="45" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#3fb950">Best Fit</text>
+        <rect x="300" y="55" width="50" height="40" rx="4" fill="#21262d" stroke="#6e7681" stroke-width="1"/>
+        <text x="325" y="79" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">100K</text>
+        <rect x="350" y="55" width="70" height="40" rx="4" fill="#21262d" stroke="#6e7681" stroke-width="1"/>
+        <text x="385" y="79" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">500K</text>
+        <rect x="420" y="55" width="50" height="40" rx="4" fill="#1a3a1f" stroke="#3fb950" stroke-width="2"/>
+        <text x="445" y="79" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" font-weight="700" fill="#3fb950">300K ✓</text>
+        <text x="370" y="112" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#3fb950">Smallest hole ≥ 212K (300K)</text>
+        <text x="370" y="126" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">Min waste, slow scan</text>
+        <!-- Worst Fit -->
+        <text x="590" y="45" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#f0883e">Worst Fit</text>
+        <rect x="530" y="55" width="50" height="40" rx="4" fill="#21262d" stroke="#6e7681" stroke-width="1"/>
+        <text x="555" y="79" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">100K</text>
+        <rect x="580" y="55" width="50" height="40" rx="4" fill="#21262d" stroke="#6e7681" stroke-width="1"/>
+        <text x="605" y="79" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">500K</text>
+        <rect x="630" y="55" width="30" height="40" rx="4" fill="#3d2007" stroke="#f0883e" stroke-width="2"/>
+        <text x="645" y="72" text-anchor="middle" font-family="Sora,sans-serif" font-size="9" font-weight="700" fill="#f0883e">600K</text>
+        <text x="645" y="84" text-anchor="middle" font-family="Sora,sans-serif" font-size="8" fill="#f0883e">✓</text>
+        <text x="590" y="112" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#f0883e">Largest hole (600K)</text>
+        <text x="590" y="126" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">Leaves large leftovers</text>
+        <!-- Dividers -->
+        <line x1="260" y1="38" x2="260" y2="135" stroke="#30363d" stroke-width="1"/>
+        <line x1="495" y1="38" x2="495" y2="135" stroke="#30363d" stroke-width="1"/>
+        <!-- Internal vs External fragmentation -->
+        <rect x="40" y="150" width="280" height="55" rx="8" fill="#3d0f0a" stroke="#f85149" stroke-width="1"/>
+        <text x="180" y="171" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="700" fill="#f85149">Internal Fragmentation</text>
+        <text x="180" y="189" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Allocated memory > requested size</text>
+        <text x="180" y="202" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Waste is inside allocated block</text>
+        <rect x="360" y="150" width="280" height="55" rx="8" fill="#332900" stroke="#e3b341" stroke-width="1"/>
+        <text x="500" y="171" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="700" fill="#e3b341">External Fragmentation</text>
+        <text x="500" y="189" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Free memory exists but not contiguous</text>
+        <text x="500" y="202" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Solved by: Compaction / Paging</text>
+      </svg>
+      <div class="diagram-caption">Fig 6.1 — Memory Allocation Strategies</div>
+    </div>
+
+    <div class="mem-tip">
+      <div class="mem-tip-header">🧠 Mnemonic — Allocation Strategies</div>
+      <div class="mnemonic">"First Bus, Best Seats, Worst Crowd"</div>
+      <p>First Fit (first that fits) · Best Fit (smallest hole) · Worst Fit (largest hole)</p>
+    </div>
+  </div>
+
+  <!-- Paging -->
+  <div class="card card-purple">
+    <h2>Paging</h2>
+    <div class="marks">7 marks</div>
+    <div class="def-box">
+      <p><strong>Paging:</strong> Memory management scheme where physical memory is divided into fixed-size <strong>frames</strong> and logical memory is divided into <strong>pages</strong> of the same size. Eliminates external fragmentation.</p>
+    </div>
+
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 270" role="img">
+        <title>Paging Address Translation</title>
+        <desc>Logical address converted to physical address via page table</desc>
+        <defs>
+          <marker id="paga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Logical Address -->
+        <text x="90" y="30" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#8b949e">Logical Address</text>
+        <rect x="20" y="40" width="80" height="44" rx="6" fill="#1f3a5f" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="60" y="62" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="700" fill="#58a6ff">Page #</text>
+        <text x="60" y="76" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">p</text>
+        <rect x="100" y="40" width="60" height="44" rx="6" fill="#2e1f5e" stroke="#bc8cff" stroke-width="1.5"/>
+        <text x="130" y="62" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="700" fill="#bc8cff">Offset</text>
+        <text x="130" y="76" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">d</text>
+        <!-- Arrow to page table -->
+        <line x1="60" y1="84" x2="60" y2="120" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#paga)"/>
+        <!-- Page Table -->
+        <text x="270" y="108" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#e3b341">Page Table</text>
+        <rect x="180" y="118" width="180" height="130" rx="8" fill="#21262d" stroke="#e3b341" stroke-width="1.5"/>
+        <rect x="190" y="128" width="160" height="28" rx="4" fill="#332900" stroke="#e3b341" stroke-width="1"/>
+        <text x="270" y="147" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#e3b341">p=0 → frame 3</text>
+        <rect x="190" y="158" width="160" height="28" rx="4" fill="#332900" stroke="#e3b341" stroke-width="1"/>
+        <text x="270" y="177" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#e3b341">p=1 → frame 7</text>
+        <rect x="190" y="188" width="160" height="28" rx="4" fill="#1f3a5f" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="270" y="207" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" font-weight="600" fill="#58a6ff">p=2 → frame 1 ←</text>
+        <rect x="190" y="218" width="160" height="22" rx="4" fill="#332900" stroke="#e3b341" stroke-width="1"/>
+        <text x="270" y="234" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#e3b341">p=3 → frame 5</text>
+        <!-- Arrow from page number to table -->
+        <line x1="60" y1="165" x2="178" y2="200" stroke="#58a6ff" stroke-width="1.5" stroke-dasharray="4 2" marker-end="url(#paga)"/>
+        <!-- Arrow from table to physical -->
+        <line x1="362" y1="200" x2="420" y2="200" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#paga)"/>
+        <!-- Physical Memory -->
+        <text x="530" y="30" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#8b949e">Physical Address</text>
+        <rect x="420" y="40" width="80" height="44" rx="6" fill="#1a3a1f" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="460" y="62" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="700" fill="#3fb950">Frame #</text>
+        <text x="460" y="76" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">f</text>
+        <rect x="500" y="40" width="60" height="44" rx="6" fill="#2e1f5e" stroke="#bc8cff" stroke-width="1.5"/>
+        <text x="530" y="62" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="700" fill="#bc8cff">Offset</text>
+        <text x="530" y="76" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">d</text>
+        <!-- Physical address = f * frame_size + d -->
+        <text x="530" y="110" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Physical = f × FrameSize + d</text>
+        <!-- Frame to full address -->
+        <line x1="462" y1="84" x2="462" y2="185" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="4 2"/>
+        <line x1="462" y1="185" x2="530" y2="185" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="4 2"/>
+        <text x="480" y="260" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#6e7681">Physical Addr = Frame# × 512 + Offset (for 512B frames)</text>
+      </svg>
+      <div class="diagram-caption">Fig 6.2 — Paging Address Translation</div>
+    </div>
+  </div>
+
+  <!-- Virtual Memory -->
+  <div class="card card-teal">
+    <h2>Virtual Memory & Page Replacement</h2>
+    <div class="marks">7 marks</div>
+    <div class="def-box">
+      <p><strong>Virtual Memory:</strong> Allows process to execute without being fully loaded in physical memory. Uses <strong>demand paging</strong> — pages are loaded only when needed. If a page is not in memory, a <strong>page fault</strong> occurs.</p>
+    </div>
+
+    <h3>Page Replacement Algorithms</h3>
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 230" role="img">
+        <title>Page Replacement Comparison</title>
+        <desc>FIFO LRU Optimal comparison with reference string</desc>
+        <!-- Reference string -->
+        <text x="340" y="22" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" fill="#8b949e">Reference String: 7, 0, 1, 2, 0, 3, 0, 4, 2, 3 | Frames = 3</text>
+        <!-- FIFO Header -->
+        <text x="110" y="45" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#58a6ff">FIFO</text>
+        <text x="110" y="60" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">(Replace oldest page)</text>
+        <rect x="40" y="68" width="140" height="80" rx="8" fill="#21262d" stroke="#58a6ff" stroke-width="1"/>
+        <text x="110" y="95" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" fill="#e6edf3">Page Faults: 9</text>
+        <text x="110" y="115" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#f85149">Belady's Anomaly</text>
+        <text x="110" y="132" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">can occur</text>
+        <!-- LRU -->
+        <text x="340" y="45" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#3fb950">LRU</text>
+        <text x="340" y="60" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">(Replace least recently used)</text>
+        <rect x="270" y="68" width="140" height="80" rx="8" fill="#21262d" stroke="#3fb950" stroke-width="1"/>
+        <text x="340" y="95" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" fill="#e6edf3">Page Faults: 8</text>
+        <text x="340" y="115" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#3fb950">No Belady's anomaly</text>
+        <text x="340" y="132" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Good practical choice</text>
+        <!-- Optimal -->
+        <text x="570" y="45" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#e3b341">Optimal</text>
+        <text x="570" y="60" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">(Replace furthest future use)</text>
+        <rect x="500" y="68" width="140" height="80" rx="8" fill="#21262d" stroke="#e3b341" stroke-width="1"/>
+        <text x="570" y="95" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" fill="#e6edf3">Page Faults: 7</text>
+        <text x="570" y="115" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#e3b341">Best possible</text>
+        <text x="570" y="132" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Not implementable</text>
+        <!-- Thrashing -->
+        <rect x="40" y="162" width="600" height="55" rx="8" fill="#3d0f0a" stroke="#f85149" stroke-width="1.5"/>
+        <text x="340" y="183" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#f85149">⚠ Thrashing</text>
+        <text x="340" y="202" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">When a process spends more time paging than executing. Occurs when too many processes compete for too few frames.</text>
+        <text x="340" y="214" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Solution: Working Set Model — give each process enough frames for its working set.</text>
+      </svg>
+      <div class="diagram-caption">Fig 6.3 — Page Replacement Algorithms Comparison</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Algorithm</th><th>Policy</th><th>Page Faults</th><th>Implementable</th><th>Belady's Anomaly</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag tag-blue">FIFO</span></td><td>Replace oldest page</td><td class="bad">High</td><td class="good">Yes</td><td class="bad">Yes</td></tr>
+          <tr><td><span class="tag tag-green">LRU</span></td><td>Replace least recently used</td><td class="med">Medium</td><td class="good">Yes (approx)</td><td class="good">No</td></tr>
+          <tr><td><span class="tag tag-orange">Optimal</span></td><td>Replace furthest future use</td><td class="good">Minimum</td><td class="bad">No (future unknown)</td><td class="good">No</td></tr>
+          <tr><td><span class="tag tag-purple">MFU/LFU</span></td><td>Replace most/least frequently used</td><td class="med">Varies</td><td class="good">Yes</td><td class="good">No</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mem-tip">
+      <div class="mem-tip-header">🧠 Mnemonic — Page Replacement</div>
+      <div class="mnemonic">"FLOP — First, Least, Optimal, Popular"</div>
+      <p>FIFO → LRU → Optimal → (LFU/MFU) — in order of improving performance</p>
+    </div>
+  </div>
+
+</div>
+<!-- ===================== END CHAPTER 6 ===================== -->
+
+<!-- ===================== CHAPTER 7 ===================== -->
+<div class="chapter" id="ch6">
+
+  <div class="card card-teal">
+    <h2>I/O Management & Disk Scheduling <span class="badge">GTU Unit 7</span></h2>
+    <div class="marks">4–7 marks</div>
+
+    <h3>I/O Device Categories</h3>
+    <div class="grid-3">
+      <div class="mini-card">
+        <h4>Block Devices</h4>
+        <p>Store data in fixed-size blocks, can seek to any block. Example: <strong>Hard disk, SSD, USB</strong></p>
+      </div>
+      <div class="mini-card">
+        <h4>Character Devices</h4>
+        <p>Stream of characters, no seeking. Example: <strong>Keyboard, Mouse, Printer</strong></p>
+      </div>
+      <div class="mini-card">
+        <h4>Network Devices</h4>
+        <p>Neither block nor character. Use socket interface. Example: <strong>NIC, Wi-Fi</strong></p>
+      </div>
+    </div>
+
+    <h3>I/O Techniques</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Technique</th><th>Description</th><th>CPU Busy?</th><th>Efficiency</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Programmed I/O</strong></td><td>CPU polls device in a busy loop</td><td class="bad">Yes (always)</td><td class="bad">Low</td></tr>
+          <tr><td><strong>Interrupt-Driven I/O</strong></td><td>Device interrupts CPU when ready</td><td class="med">Partially</td><td class="med">Medium</td></tr>
+          <tr><td><strong>DMA (Direct Memory Access)</strong></td><td>DMA controller handles transfer, CPU free</td><td class="good">No</td><td class="good">High</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Disk Scheduling Algorithms</h3>
+    <div class="def-box">
+      <p>Disk scheduling determines the order to service disk I/O requests to minimize seek time. <strong>Seek time</strong> is the main cost → optimize head movement.</p>
+    </div>
+
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 290" role="img">
+        <title>Disk Scheduling Algorithms Comparison</title>
+        <desc>FCFS, SSTF, SCAN and C-SCAN head movement comparison</desc>
+        <defs>
+          <marker id="dsa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Track axis -->
+        <text x="340" y="18" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="700" fill="#8b949e">Queue: 98,183,37,122,14,124,65,67 | Initial Head: 53</text>
+        <line x1="40" y1="35" x2="640" y2="35" stroke="#8b949e" stroke-width="1"/>
+        <!-- Track markers -->
+        <text x="40" y="48" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">0</text>
+        <text x="108" y="48" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">37</text>
+        <text x="160" y="48" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">53</text>
+        <text x="200" y="48" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">65</text>
+        <text x="216" y="48" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">67</text>
+        <text x="280" y="48" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">98</text>
+        <text x="370" y="48" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">122</text>
+        <text x="400" y="48" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">124</text>
+        <text x="570" y="48" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">183</text>
+        <text x="640" y="48" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#6e7681">199</text>
+        <!-- FCFS path - zigzag -->
+        <text x="20" y="70" font-family="Sora,sans-serif" font-size="11" font-weight="700" fill="#58a6ff">FCFS</text>
+        <polyline points="160,60 280,75 570,90 108,105 370,120 40,135 400,150 200,165 216,180" fill="none" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#dsa)"/>
+        <text x="20" y="190" font-family="Sora,sans-serif" font-size="10" fill="#58a6ff">Seek=640 (worst)</text>
+        <!-- SSTF path -->
+        <text x="20" y="210" font-family="Sora,sans-serif" font-size="11" font-weight="700" fill="#3fb950">SSTF</text>
+        <polyline points="160,200 200,208 216,214 280,220 370,226 400,232 108,238 40,244 570,250" fill="none" stroke="#3fb950" stroke-width="1.5" marker-end="url(#dsa)"/>
+        <text x="20" y="268" font-family="Sora,sans-serif" font-size="10" fill="#3fb950">Seek=236 (better)</text>
+        <!-- SCAN label -->
+        <text x="340" y="278" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#e3b341">SCAN: Head sweeps in one direction, reverses at end | C-SCAN: Returns to 0 after reaching end (uniform wait)</text>
+      </svg>
+      <div class="diagram-caption">Fig 7.1 — Disk Scheduling Head Movement</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Algorithm</th><th>Policy</th><th>Total Seek</th><th>Starvation</th><th>Advantage</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag tag-blue">FCFS</span></td><td>First come first served order</td><td class="bad">640</td><td class="good">No</td><td>Fair, simple</td></tr>
+          <tr><td><span class="tag tag-green">SSTF</span></td><td>Nearest request to current head</td><td class="good">236</td><td class="bad">Yes</td><td>Good avg performance</td></tr>
+          <tr><td><span class="tag tag-orange">SCAN</span></td><td>Sweep one way, reverse at end</td><td class="good">208</td><td class="good">No</td><td>Like elevator</td></tr>
+          <tr><td><span class="tag tag-purple">C-SCAN</span></td><td>Sweep one way, jump to start</td><td class="med">Same dir</td><td class="good">No</td><td>Uniform wait time</td></tr>
+          <tr><td><span class="tag tag-red">LOOK</span></td><td>Like SCAN but reverses at last req</td><td class="good">Best</td><td class="good">No</td><td>No empty sweeps</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mem-tip">
+      <div class="mem-tip-header">🧠 Mnemonic — Disk Scheduling</div>
+      <div class="mnemonic">"Five Silly Students Can't Learn"</div>
+      <p>FCFS · SSTF · SCAN · C-SCAN · LOOK</p>
+    </div>
+  </div>
+
+  <!-- RAID -->
+  <div class="card card-green">
+    <h2>RAID — Redundant Array of Independent Disks</h2>
+    <div class="marks">4 marks</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>RAID Level</th><th>Technique</th><th>Redundancy</th><th>Performance</th><th>Min Disks</th></tr></thead>
+        <tbody>
+          <tr><td><strong>RAID 0</strong></td><td>Striping only</td><td class="bad">None</td><td class="good">Excellent</td><td>2</td></tr>
+          <tr><td><strong>RAID 1</strong></td><td>Mirroring only</td><td class="good">Full copy</td><td class="med">Good read</td><td>2</td></tr>
+          <tr><td><strong>RAID 5</strong></td><td>Striping + Distributed Parity</td><td class="good">1 disk fault</td><td class="good">Good</td><td>3</td></tr>
+          <tr><td><strong>RAID 6</strong></td><td>Striping + Double Parity</td><td class="good">2 disk fault</td><td class="med">Medium</td><td>4</td></tr>
+          <tr><td><strong>RAID 10</strong></td><td>Striping + Mirroring</td><td class="good">High</td><td class="good">Excellent</td><td>4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mem-tip">
+      <div class="mem-tip-header">🧠 RAID 0 vs 1 vs 5</div>
+      <p>RAID 0 = Speed only (0 redundancy) | RAID 1 = Mirror (1:1 copy) | RAID 5 = Balanced (parity, minimum 3 disks)</p>
+    </div>
+  </div>
+
+</div>
+<!-- ===================== END CHAPTER 7 ===================== -->
+
+<!-- ===================== CHAPTER 8 ===================== -->
+<div class="chapter" id="ch7">
+
+  <div class="card card-purple">
+    <h2>Virtualization Concepts <span class="badge">GTU Unit 8</span></h2>
+    <div class="marks">4–7 marks</div>
+    <div class="def-box">
+      <p><strong>Virtualization:</strong> The ability to run multiple operating systems simultaneously on a single physical hardware platform by creating a layer of abstraction called the <strong>Virtual Machine Monitor (VMM)</strong> or <strong>Hypervisor</strong>.</p>
+    </div>
+
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 310" role="img">
+        <title>Virtualization Architecture</title>
+        <desc>Type 1 vs Type 2 hypervisor architecture comparison</desc>
+        <defs>
+          <marker id="va" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Type 1 (Bare Metal) -->
+        <text x="165" y="22" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#58a6ff">Type 1 — Bare Metal Hypervisor</text>
+        <!-- Hardware -->
+        <rect x="30" y="270" width="270" height="36" rx="8" fill="#1a3a1f" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="165" y="293" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#3fb950">Physical Hardware</text>
+        <!-- Hypervisor -->
+        <rect x="30" y="220" width="270" height="36" rx="8" fill="#1f3a5f" stroke="#58a6ff" stroke-width="2"/>
+        <text x="165" y="243" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#58a6ff">Hypervisor (VMM)</text>
+        <!-- VM1 -->
+        <rect x="35" y="100" width="120" height="110" rx="8" fill="#21262d" stroke="#bc8cff" stroke-width="1.5"/>
+        <text x="95" y="124" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" font-weight="700" fill="#bc8cff">VM 1</text>
+        <rect x="48" y="132" width="94" height="28" rx="4" fill="#2e1f5e" stroke="#bc8cff" stroke-width="1"/>
+        <text x="95" y="150" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#bc8cff">Guest OS (Linux)</text>
+        <rect x="48" y="168" width="94" height="34" rx="4" fill="#21262d" stroke="#6e7681" stroke-width="1"/>
+        <text x="95" y="189" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#8b949e">Apps</text>
+        <!-- VM2 -->
+        <rect x="175" y="100" width="120" height="110" rx="8" fill="#21262d" stroke="#f0883e" stroke-width="1.5"/>
+        <text x="235" y="124" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" font-weight="700" fill="#f0883e">VM 2</text>
+        <rect x="188" y="132" width="94" height="28" rx="4" fill="#3d2007" stroke="#f0883e" stroke-width="1"/>
+        <text x="235" y="150" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#f0883e">Guest OS (Win)</text>
+        <rect x="188" y="168" width="94" height="34" rx="4" fill="#21262d" stroke="#6e7681" stroke-width="1"/>
+        <text x="235" y="189" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#8b949e">Apps</text>
+        <text x="165" y="85" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Example: VMware ESXi, Xen, Hyper-V</text>
+        <!-- Type 2 -->
+        <text x="515" y="22" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#3fb950">Type 2 — Hosted Hypervisor</text>
+        <!-- Hardware -->
+        <rect x="380" y="270" width="270" height="36" rx="8" fill="#1a3a1f" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="515" y="293" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#3fb950">Physical Hardware</text>
+        <!-- Host OS -->
+        <rect x="380" y="220" width="270" height="36" rx="8" fill="#332900" stroke="#e3b341" stroke-width="1.5"/>
+        <text x="515" y="243" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#e3b341">Host OS (Windows/Linux)</text>
+        <!-- Hypervisor on Host OS -->
+        <rect x="380" y="172" width="270" height="36" rx="8" fill="#1f3a5f" stroke="#58a6ff" stroke-width="2"/>
+        <text x="515" y="195" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#58a6ff">Hypervisor App (VMware WS)</text>
+        <!-- VMs on hosted -->
+        <rect x="385" y="80" width="120" height="84" rx="8" fill="#21262d" stroke="#bc8cff" stroke-width="1.5"/>
+        <text x="445" y="104" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" font-weight="700" fill="#bc8cff">VM 1</text>
+        <rect x="398" y="112" width="94" height="28" rx="4" fill="#2e1f5e" stroke="#bc8cff" stroke-width="1"/>
+        <text x="445" y="130" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#bc8cff">Guest OS</text>
+        <rect x="398" y="142" width="94" height="18" rx="4" fill="#21262d" stroke="#6e7681" stroke-width="1"/>
+        <text x="445" y="155" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#8b949e">Apps</text>
+        <rect x="525" y="80" width="120" height="84" rx="8" fill="#21262d" stroke="#f0883e" stroke-width="1.5"/>
+        <text x="585" y="104" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" font-weight="700" fill="#f0883e">VM 2</text>
+        <rect x="538" y="112" width="94" height="28" rx="4" fill="#3d2007" stroke="#f0883e" stroke-width="1"/>
+        <text x="585" y="130" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#f0883e">Guest OS</text>
+        <rect x="538" y="142" width="94" height="18" rx="4" fill="#21262d" stroke="#6e7681" stroke-width="1"/>
+        <text x="585" y="155" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#8b949e">Apps</text>
+        <text x="515" y="68" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">Example: VMware Workstation, VirtualBox</text>
+      </svg>
+      <div class="diagram-caption">Fig 8.1 — Type 1 vs Type 2 Hypervisor</div>
+    </div>
+
+    <div class="mem-tip">
+      <div class="mem-tip-header">🧠 Type 1 vs Type 2 — Quick Trick</div>
+      <div class="mnemonic">Type 1 = "Talks directly to Hardware" | Type 2 = "Talks through Host OS"</div>
+      <p>Type 1 is faster & more secure. Type 2 is easier to install and use.</p>
+    </div>
+  </div>
+
+  <!-- Hypervisor Products -->
+  <div class="card card-blue">
+    <h2>Hypervisor Products</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Product</th><th>Type</th><th>Vendor</th><th>Key Feature</th></tr></thead>
+        <tbody>
+          <tr><td><strong>VMware ESXi</strong></td><td><span class="tag tag-blue">Type 1</span></td><td>VMware (Broadcom)</td><td>Enterprise grade, high performance, vSphere ecosystem</td></tr>
+          <tr><td><strong>Microsoft Hyper-V</strong></td><td><span class="tag tag-blue">Type 1</span></td><td>Microsoft</td><td>Built into Windows Server, integrates with Azure</td></tr>
+          <tr><td><strong>Xen</strong></td><td><span class="tag tag-blue">Type 1</span></td><td>Open Source</td><td>Powers AWS EC2, paravirtualization support</td></tr>
+          <tr><td><strong>VMware Workstation</strong></td><td><span class="tag tag-green">Type 2</span></td><td>VMware</td><td>Desktop use, runs on Windows/Linux host</td></tr>
+          <tr><td><strong>VirtualBox</strong></td><td><span class="tag tag-green">Type 2</span></td><td>Oracle (Open Source)</td><td>Free, cross-platform, great for testing</td></tr>
+          <tr><td><strong>KVM</strong></td><td><span class="tag tag-blue">Type 1</span></td><td>Linux Kernel</td><td>Built into Linux kernel, powers OpenStack</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Java VM & Android VM -->
+  <div class="card card-green">
+    <h2>Java VM & Android Virtual Machine</h2>
+    <div class="marks">4 marks</div>
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4>Java Virtual Machine (JVM)</h4>
+        <p>An abstract computing machine that enables a computer to run Java programs. JVM interprets Java <strong>bytecode</strong> (compiled .class files) and translates to native machine code.</p>
+        <ul>
+          <li><strong>Platform independence</strong> — "Write Once, Run Anywhere"</li>
+          <li><strong>Class Loader</strong> — Loads .class files into memory</li>
+          <li><strong>JIT Compiler</strong> — Just-In-Time compilation for speed</li>
+          <li><strong>Garbage Collection</strong> — Automatic memory management</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h4>Android Virtual Machine</h4>
+        <p>Android originally used <strong>Dalvik VM</strong>, replaced by <strong>ART (Android Runtime)</strong> since Android 5.0 (Lollipop).</p>
+        <ul>
+          <li><strong>Dalvik:</strong> JIT compilation, register-based VM</li>
+          <li><strong>ART:</strong> AOT (Ahead-Of-Time) compilation — faster execution</li>
+          <li>Apps compiled to <strong>.dex (Dalvik Executable)</strong> format</li>
+          <li>ART compiles dex to native at install time</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 200" role="img">
+        <title>Java vs Android VM Comparison</title>
+        <desc>Java source to JVM bytecode pipeline vs Android DEX to ART pipeline</desc>
+        <defs>
+          <marker id="vma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Java Pipeline -->
+        <text x="175" y="22" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#58a6ff">Java Execution Pipeline</text>
+        <rect x="20" y="35" width="90" height="44" rx="6" fill="#1f3a5f" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="65" y="58" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" font-weight="700" fill="#58a6ff">Java Source</text>
+        <text x="65" y="72" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#8b949e">(.java)</text>
+        <line x1="110" y1="57" x2="130" y2="57" stroke="#8b949e" stroke-width="1.5" marker-end="url(#vma)"/>
+        <text x="120" y="50" font-family="Sora,sans-serif" font-size="9" fill="#6e7681">javac</text>
+        <rect x="132" y="35" width="90" height="44" rx="6" fill="#2e1f5e" stroke="#bc8cff" stroke-width="1.5"/>
+        <text x="177" y="58" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" font-weight="700" fill="#bc8cff">Bytecode</text>
+        <text x="177" y="72" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#8b949e">(.class)</text>
+        <line x1="222" y1="57" x2="242" y2="57" stroke="#8b949e" stroke-width="1.5" marker-end="url(#vma)"/>
+        <text x="232" y="50" font-family="Sora,sans-serif" font-size="9" fill="#6e7681">JVM</text>
+        <rect x="244" y="35" width="90" height="44" rx="6" fill="#1a3a1f" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="289" y="58" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" font-weight="700" fill="#3fb950">Native Code</text>
+        <text x="289" y="72" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#8b949e">(Machine)</text>
+
+        <!-- Android Pipeline -->
+        <text x="175" y="118" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#f0883e">Android (ART) Pipeline</text>
+        <rect x="20" y="130" width="90" height="44" rx="6" fill="#3d2007" stroke="#f0883e" stroke-width="1.5"/>
+        <text x="65" y="153" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" font-weight="700" fill="#f0883e">Java/Kotlin</text>
+        <text x="65" y="167" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#8b949e">source</text>
+        <line x1="110" y1="152" x2="130" y2="152" stroke="#8b949e" stroke-width="1.5" marker-end="url(#vma)"/>
+        <text x="120" y="145" font-family="Sora,sans-serif" font-size="9" fill="#6e7681">d8/dx</text>
+        <rect x="132" y="130" width="90" height="44" rx="6" fill="#332900" stroke="#e3b341" stroke-width="1.5"/>
+        <text x="177" y="153" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" font-weight="700" fill="#e3b341">DEX code</text>
+        <text x="177" y="167" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#8b949e">(.dex)</text>
+        <line x1="222" y1="152" x2="242" y2="152" stroke="#8b949e" stroke-width="1.5" marker-end="url(#vma)"/>
+        <text x="232" y="145" font-family="Sora,sans-serif" font-size="9" fill="#6e7681">ART AOT</text>
+        <rect x="244" y="130" width="90" height="44" rx="6" fill="#1a3a1f" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="289" y="153" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" font-weight="700" fill="#3fb950">Native Code</text>
+        <text x="289" y="167" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#8b949e">(at install)</text>
+
+        <!-- Key difference note -->
+        <rect x="380" y="35" width="280" height="140" rx="10" fill="#21262d" stroke="#6e7681" stroke-width="1"/>
+        <text x="520" y="57" text-anchor="middle" font-family="Sora,sans-serif" font-size="12" font-weight="700" fill="#e6edf3">JVM vs ART Key Differences</text>
+        <text x="395" y="80" font-family="Sora,sans-serif" font-size="11" fill="#58a6ff">JVM: Stack-based architecture</text>
+        <text x="395" y="98" font-family="Sora,sans-serif" font-size="11" fill="#f0883e">ART/Dalvik: Register-based arch</text>
+        <text x="395" y="116" font-family="Sora,sans-serif" font-size="11" fill="#58a6ff">JVM: JIT (run-time compile)</text>
+        <text x="395" y="134" font-family="Sora,sans-serif" font-size="11" fill="#f0883e">ART: AOT (install-time compile)</text>
+        <text x="395" y="152" font-family="Sora,sans-serif" font-size="11" fill="#3fb950">ART: Faster startup, more storage</text>
+        <text x="395" y="168" font-family="Sora,sans-serif" font-size="11" fill="#8b949e">JVM: Slower start, less storage</text>
+      </svg>
+      <div class="diagram-caption">Fig 8.2 — Java vs Android VM Pipelines</div>
+    </div>
+
+    <div class="mem-tip">
+      <div class="mem-tip-header">🧠 Mnemonic — Virtualization Summary</div>
+      <div class="mnemonic">"Two Hungry Vegans Joke About XL Portions"</div>
+      <p>Type 1/2 · Hypervisor · VMware ESXi · Java VM · Android (ART) · Xen · Paravirtualization</p>
+    </div>
+  </div>
+
+  <!-- Linux VServer -->
+  <div class="card card-orange">
+    <h2>Linux VServer & Additional Concepts</h2>
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4>Linux VServer</h4>
+        <p>OS-level virtualization in Linux kernel. Creates isolated virtual private servers (VPS) sharing the same kernel. Lightweight — no hardware emulation overhead.</p>
+        <ul>
+          <li>Single kernel, multiple user spaces</li>
+          <li>Lower isolation than full VMs</li>
+          <li>Very low overhead</li>
+          <li>Alternative: LXC, Docker</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h4>True/Pure Virtualization</h4>
+        <p>Guest OS runs without any modification. VMM intercepts privileged instructions.</p>
+        <h4>Paravirtualization</h4>
+        <p>Guest OS is modified to cooperate with VMM via <strong>hypercalls</strong>. Faster than full virtualization. Used by Xen.</p>
+        <h4>Hardware-assisted Virtualization</h4>
+        <p>CPU provides virtualization extensions (Intel VT-x, AMD-V). No OS modification needed. Best performance.</p>
+      </div>
+    </div>
+
+    <h3>Virtualization — Key Challenges</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Challenge</th><th>Issue</th><th>Solution</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Processor</strong></td><td>Privileged instructions in guest OS</td><td>Binary translation / VT-x</td></tr>
+          <tr><td><strong>Memory</strong></td><td>Multiple VMs need isolated address spaces</td><td>Shadow page tables / EPT</td></tr>
+          <tr><td><strong>I/O</strong></td><td>Multiple VMs sharing same hardware I/O</td><td>Device emulation / VirtIO / SR-IOV</td></tr>
+          <tr><td><strong>Networking</strong></td><td>Virtual network interfaces needed</td><td>Virtual switches (vSwitch)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+<!-- ===================== END CHAPTER 8 ===================== -->
+
+</div><!-- end content -->
+
+<script>
+function showChapter(n){
+  document.querySelectorAll('.chapter').forEach((c,i)=>{
+    c.classList.toggle('active', i===n);
+  });
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>{
+    b.classList.toggle('active', i===n);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
